@@ -19,6 +19,5 @@
   {"topic": "Advanced operation", "file": "references/manual/advanced/INDEX.md", "summary": "Open when using command-line rendering, scripting or advanced configuration.", "keywords": []},
   {"topic": "Troubleshooting", "file": "references/manual/troubleshooting/INDEX.md", "summary": "Open when diagnosing Blender failures or recovering work.", "keywords": []},
   {"topic": "Terminology", "file": "references/manual/glossary/INDEX.md", "summary": "Open when checking Blender-specific terms.", "keywords": []},
-  {"topic": "Manual contribution", "file": "references/manual/contribute/INDEX.md", "summary": "Open when working on the Blender manual itself.", "keywords": []},
-  {"topic": "Reference Language Selection", "file": "references/languages.md", "summary": "Open when you need a language version of references other than English.", "keywords": []}
+  {"topic": "Manual contribution", "file": "references/manual/contribute/INDEX.md", "summary": "Open when working on the Blender manual itself.", "keywords": []}
 ]}

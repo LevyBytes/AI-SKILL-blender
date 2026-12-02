@@ -14,8 +14,8 @@
 - Open when you need Hair: [Hair](../geometry-nodes-hair/INDEX.md).
 - Open when you need Input: [Input](../geometry-nodes-input/INDEX.md).
 - Open when you need Inspection: [Inspection](inspection.md).
-- Open when you need Instances: [Instances](../geometry-nodes-instances/INDEX.md).
-- Open when you need Instances: [Instances](instances.md).
+- Open when choosing an instance node, such as Instance on Points, Realize Instances, Rotate Instances or Instances to Points: [Instance nodes](../geometry-nodes-instances/INDEX.md).
+- Open when you need how geometry-node instances work: instance references, nested instancing and realizing instances: [Instances](instances.md).
 - Open when you need Mesh: [Mesh](../geometry-nodes-mesh/INDEX.md).
 - Open when you need Node-Based Tools: [Node-Based Tools](node-based-tools.md).
 - Open when you need Normals: [Normals](../geometry-nodes-normals/INDEX.md).

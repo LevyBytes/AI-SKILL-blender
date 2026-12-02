@@ -46,7 +46,7 @@
 - Open when you need bpy.ops.view3d.transform_gizmo_set: [bpy.ops.view3d.transform_gizmo_set](view3d-transform-gizmo-set.md).
 - Open when you need bpy.ops.view3d.walk: [bpy.ops.view3d.walk](view3d-walk.md).
 - Open when you need bpy.ops.view3d.zoom_border: [bpy.ops.view3d.zoom_border](view3d-zoom-border.md).
-- Open when you need bpy.ops.view3d.zoom_camera_1_to_1: [bpy.ops.view3d.zoom_camera_1_to_1](view3d-zoom-camera-1-to-1.md).
+- Open when you need bpy.ops.view3d.zoom_camera_1_to_1: [bpy.ops.view3d.zoom_camera_1_to_1](view3d-zoom-camera-1-to-one.md).
 - Open when you need bpy.ops.view3d.zoom: [bpy.ops.view3d.zoom](view3d-zoom.md).
 
 [Parent topics](../INDEX.md).

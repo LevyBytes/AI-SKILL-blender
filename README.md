@@ -8,27 +8,197 @@ Gives Claude Code, Codex and other coding agents the Blender 5.1 manual and Pyth
 
 ## Install
 
-```sh
-npx skills add LevyBytes/AI-SKILL-blender -g
-```
-
-This installs the skill as `blender` for each coding agent it finds on your computer. Leave out `-g` to install it in the current project only. The command needs Node.js 22.20 or later.
+These commands make a skills folder, copy this skill into it, and link it into the folders Claude Code and Codex load skills from. Linking saves storage space: every agent and project uses the one copy in the skills folder instead of keeping a duplicate of its own, and an update to that copy reaches all of them. The example keeps the skills folder at `D:\dev\SKILLS` on Windows and `~/dev/SKILLS` on Linux, and names it with an environment variable, `DEVSKILLS`; any folder works. Copying the repository needs [Git](https://git-scm.com/downloads).
 
 <details>
-<summary>Install without Node.js</summary>
+<summary>Windows directions - expand for commands</summary>
 
-Clone the repository into your agent's skills folder. The folder must be named `blender`, the skill's name.
+These commands run in PowerShell.
 
-| Agent | Command |
-| --- | --- |
-| Claude Code | `git clone https://github.com/LevyBytes/AI-SKILL-blender ~/.claude/skills/blender` |
-| Codex | `git clone https://github.com/LevyBytes/AI-SKILL-blender ~/.agents/skills/blender` |
+[`install_skill.py`](https://github.com/LevyBytes/AI-skill-drafting/blob/HEAD/scripts/install_skill.py), from the skill-drafting skill, does every step in this section in one run. It needs Python 3.12 or newer and Git. It prints each step as it goes; without `--apply` it prints the plan and changes nothing.
+
+This downloads `install_skill.py` into the current folder:
+
+```powershell
+Invoke-WebRequest -UseBasicParsing -Uri "https://raw.githubusercontent.com/LevyBytes/AI-skill-drafting/HEAD/scripts/install_skill.py" -OutFile install_skill.py
+```
+
+This installs the skill: it saves `DEVSKILLS` as `D:\dev\SKILLS` for your Windows account when it is not saved yet, makes the folders, copies the repository into `SKILLS\blender` and links it into `~/.claude/skills` and `~/.agents/skills`. Open a new terminal afterwards so it has `DEVSKILLS`:
+
+```powershell
+python install_skill.py --repository https://github.com/LevyBytes/AI-SKILL-blender --skills-root "D:\dev\SKILLS" --apply
+```
+
+To run each step yourself instead:
+
+This saves `DEVSKILLS` for your Windows account, so every terminal opened from now on has it:
+
+```powershell
+setx DEVSKILLS "D:\dev\SKILLS"
+```
+
+This sets `DEVSKILLS` in the current terminal too, since `setx` reaches only terminals opened afterwards:
+
+```powershell
+$env:DEVSKILLS = "D:\dev\SKILLS"
+```
+
+This makes the `dev` folder on drive D:, and changes nothing if it already exists:
+
+```powershell
+New-Item -ItemType Directory -Force -Path "D:\dev"
+```
+
+This makes the `SKILLS` folder inside `dev`, at the path `DEVSKILLS` holds:
+
+```powershell
+New-Item -ItemType Directory -Force -Path $env:DEVSKILLS
+```
+
+This copies the skill's repository into a folder of the skill's own name, `blender`, without the repository's `AI-SKILL-` prefix:
+
+```powershell
+git clone https://github.com/LevyBytes/AI-SKILL-blender "$env:DEVSKILLS\blender"
+```
+
+Linking takes four commands, which make the agents' skills folders and link the skill into them. [`link_skills.py`](https://github.com/LevyBytes/AI-skill-drafting/blob/HEAD/scripts/link_skills.py), from the skill-drafting skill, does all four in one run, and these two commands use it instead.
+
+This copies the skill-drafting skill, which holds the script, into `SKILLS` the same way:
+
+```powershell
+git clone https://github.com/LevyBytes/AI-skill-drafting "$env:DEVSKILLS\skill-drafting"
+```
+
+This links the skill into `~/.claude/skills` and `~/.agents/skills`, making either folder when it is missing. The script reads the skills folder from `DEVSKILLS`, needs Python 3.12 or newer, and links every skill in `SKILLS` when `--skill` is left out:
+
+```powershell
+python "$env:DEVSKILLS\skill-drafting\scripts\link_skills.py" --skill blender --apply
+```
+
+Without the script, these four commands do the same by hand:
+
+This makes Claude Code's personal skills folder, `~/.claude/skills`, and changes nothing if it already exists:
+
+```powershell
+New-Item -ItemType Directory -Force -Path "$HOME\.claude\skills"
+```
+
+This links the skill into it as a directory junction, a Windows folder link that needs no administrator rights, so Claude Code loads the copy in `SKILLS`:
+
+```powershell
+New-Item -ItemType Junction -Path "$HOME\.claude\skills\blender" -Target "$env:DEVSKILLS\blender"
+```
+
+This makes Codex's personal skills folder, `~/.agents/skills`, and changes nothing if it already exists:
+
+```powershell
+New-Item -ItemType Directory -Force -Path "$HOME\.agents\skills"
+```
+
+This links the skill into it the same way, so Codex loads the same copy:
+
+```powershell
+New-Item -ItemType Junction -Path "$HOME\.agents\skills\blender" -Target "$env:DEVSKILLS\blender"
+```
+
+</details>
+
+<details>
+<summary>Linux directions - expand for commands</summary>
+
+These commands run in bash.
+
+[`install_skill.py`](https://github.com/LevyBytes/AI-skill-drafting/blob/HEAD/scripts/install_skill.py), from the skill-drafting skill, does every step in this section in one run. It needs Python 3.12 or newer and Git. It prints each step as it goes; without `--apply` it prints the plan and changes nothing.
+
+This downloads `install_skill.py` into the current folder:
+
+```sh
+curl -fsSLO https://raw.githubusercontent.com/LevyBytes/AI-skill-drafting/HEAD/scripts/install_skill.py
+```
+
+This installs the skill: it saves `DEVSKILLS` as `~/dev/SKILLS` in your shell's startup file when it is not saved yet, makes the folders, copies the repository into `SKILLS/blender` and links it into `~/.claude/skills` and `~/.agents/skills`. Open a new terminal afterwards so it has `DEVSKILLS`:
+
+```sh
+python3 install_skill.py --repository https://github.com/LevyBytes/AI-SKILL-blender --skills-root ~/dev/SKILLS --apply
+```
+
+To run each step yourself instead:
+
+This saves `DEVSKILLS` in `~/.bashrc`, so every terminal opened from now on has it:
+
+```sh
+echo 'export DEVSKILLS="$HOME/dev/SKILLS"' >> ~/.bashrc
+```
+
+This sets `DEVSKILLS` in the current terminal too, since bash reads `~/.bashrc` only when a terminal starts:
+
+```sh
+export DEVSKILLS="$HOME/dev/SKILLS"
+```
+
+This makes the `dev` folder in your home folder, and changes nothing if it already exists:
+
+```sh
+mkdir -p ~/dev
+```
+
+This makes the `SKILLS` folder inside `dev`, at the path `DEVSKILLS` holds:
+
+```sh
+mkdir -p "$DEVSKILLS"
+```
+
+This copies the skill's repository into a folder of the skill's own name, `blender`, without the repository's `AI-SKILL-` prefix:
+
+```sh
+git clone https://github.com/LevyBytes/AI-SKILL-blender "$DEVSKILLS/blender"
+```
+
+Linking takes four commands, which make the agents' skills folders and link the skill into them. [`link_skills.py`](https://github.com/LevyBytes/AI-skill-drafting/blob/HEAD/scripts/link_skills.py), from the skill-drafting skill, does all four in one run, and these two commands use it instead.
+
+This copies the skill-drafting skill, which holds the script, into `SKILLS` the same way:
+
+```sh
+git clone https://github.com/LevyBytes/AI-skill-drafting "$DEVSKILLS/skill-drafting"
+```
+
+This links the skill into `~/.claude/skills` and `~/.agents/skills`, making either folder when it is missing. The script reads the skills folder from `DEVSKILLS`, needs Python 3.12 or newer, and links every skill in `SKILLS` when `--skill` is left out:
+
+```sh
+python3 "$DEVSKILLS/skill-drafting/scripts/link_skills.py" --skill blender --apply
+```
+
+Without the script, these four commands do the same by hand:
+
+This makes Claude Code's personal skills folder, `~/.claude/skills`, and changes nothing if it already exists:
+
+```sh
+mkdir -p ~/.claude/skills
+```
+
+This links the skill into it as a symbolic link, so Claude Code loads the copy in `SKILLS`:
+
+```sh
+ln -s "$DEVSKILLS/blender" ~/.claude/skills/blender
+```
+
+This makes Codex's personal skills folder, `~/.agents/skills`, and changes nothing if it already exists:
+
+```sh
+mkdir -p ~/.agents/skills
+```
+
+This links the skill into it the same way, so Codex loads the same copy:
+
+```sh
+ln -s "$DEVSKILLS/blender" ~/.agents/skills/blender
+```
 
 </details>
 
 ## Use
 
-Ask your agent about Blender as usual; it loads the skill when a task matches. To call it by name, type `/blender` in Claude Code or `$blender` in Codex.
+Ask your agent about Blender as usual; it loads the skill when a task matches. You can also call it by name with `/blender` in Claude Code or `$blender` in Codex.
 
 - "Which parameters does `bpy.ops.object.modifier_add` take in Blender 5.1?"
 - "Why does `bpy.ops.object.mode_set` fail when I call it from a timer?"
@@ -47,7 +217,7 @@ Ask your agent about Blender as usual; it loads the skill when a task matches. T
 | [Guides](references/python-api/guides/INDEX.md) | 68 | API overview, best practice, API limitations and release history |
 | [Complete examples](references/python-api/examples/INDEX.md) | 7 | Custom render engine, USD hooks, BMesh, property accessors and more |
 
-Every page is pinned to Blender 5.1. Before adapting an example, read the [version and context guidance](references/blender-version-and-context.md).
+Every page is pinned to Blender 5.1. The [version and context guidance](references/blender-version-and-context.md) explains what to match before adapting an example.
 
 ## When agents load this skill
 

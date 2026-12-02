@@ -16,10 +16,6 @@ metadata:
 - Open when checking supported enumeration values: [API enumerations](references/python-api/enums/INDEX.md).
 - Open when adapting complete rendering, UI, USD, geometry or property-accessor examples: [Python examples](references/python-api/examples/INDEX.md).
 
-# Language Translations
-
-[Reference Language Selection](references/languages.md)
-
 # Context For Open Source
 
 Skill reference documentation is interpreted content for use in open source projects. Check against [official documentation sources](https://docs.blender.org/) when dealing with defects or issues that may come up from interpreting this skill's references.
